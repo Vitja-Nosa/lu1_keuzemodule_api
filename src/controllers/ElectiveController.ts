@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ElectiveService } from '../services/ElectiveService';
+import { asyncHandler } from "../utils/asyncHandler";
 
 const { body, validationResult } = require('express-validator');
 
@@ -36,24 +37,15 @@ class ElectiveController {
         next();
     };
 
-    public async getAllElectives(req: Request, res: Response): Promise<void> {
-        try {
-            const electives = await ElectiveService.getAllElectives();
-            res.status(200).json({
-                success: true,
-                data: electives,
-                count: electives.length
-            });
-        } catch (error) {
-            res.status(500).json({
-                success: false,
-                message: 'Failed to fetch electives',
-                error: error instanceof Error ? error.message : 'Unknown error'
-            });
-        }
-    }
+    public getAllElectives = asyncHandler(async (req: Request, res: Response) => {
+        const electives = await ElectiveService.getAllElectives();
+        res.status(200).json({
+            success: true,
+            data: electives,
+            count: electives.length
+        });
+    })
 
-    // GET /api/electives/:id - Get elective by ID
     public async getElectiveById(req: Request, res: Response): Promise<void> {
         try {
             const { id } = req.params;
