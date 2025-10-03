@@ -1,8 +1,11 @@
 import mongoose from 'mongoose';
+import dotenv from "dotenv";
+
+dotenv.config();
 
 export const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI || 'mongodb+srv://vitja:nkfdMQD9uuy7HBKk@cluster0.dmircvw.mongodb.net/keuzekompas?retryWrites=true&w=majority&appName=Cluster0');
+        await mongoose.connect(process.env.MONGODB_CONNECTION_STRING!);
         console.log('MongoDB connected');
     } catch (error) {
         console.error('MongoDB connection error:', error);

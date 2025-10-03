@@ -47,29 +47,21 @@ class ElectiveController {
     })
 
     public async getElectiveById(req: Request, res: Response): Promise<void> {
-        try {
-            const { id } = req.params;
-            const elective = await ElectiveService.getElectiveById(id);
+        const { id } = req.params;
+        const elective = await ElectiveService.getElectiveById(id);
 
-            if (!elective) {
-                res.status(404).json({
-                    success: false,
-                    message: 'Elective not found'
-                });
-                return;
-            }
-
-            res.status(200).json({
-                success: true,
-                data: elective
-            });
-        } catch (error) {
-            res.status(500).json({
+        if (!elective) {
+            res.status(404).json({
                 success: false,
-                message: 'Failed to fetch elective',
-                error: error instanceof Error ? error.message : 'Unknown error'
+                message: 'Elective not found'
             });
+            return;
         }
+
+        res.status(200).json({
+            success: true,
+            data: elective
+        });
     }
 }
 
