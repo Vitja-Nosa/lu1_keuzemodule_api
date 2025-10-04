@@ -1,9 +1,11 @@
 import { Router, Request, Response } from 'express';
 import ElectiveController from '../controllers/ElectiveController'
+import { authMiddleware } from "../middleware/auth";
+import { IAuthRequest } from "../interfaces/IAuthRequest"
 
 const router = Router();
 
-router.get('/', ElectiveController.getAllElectives);
+router.get('/', authMiddleware, ElectiveController.getAllElectives);
 router.get('/:id', ElectiveController.getElectiveById);
 
 export default router;
