@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { ElectiveService } from '../services/ElectiveService';
 import { asyncHandler } from "../utils/asyncHandler";
+import { IAuthRequest } from "../interfaces/IAuthRequest"
 
 const { body, validationResult } = require('express-validator');
 
@@ -38,15 +39,32 @@ class ElectiveController {
     };
 
     public getAllElectives = asyncHandler(async (req: Request, res: Response) => {
-        const electives = await ElectiveService.getAllElectives();
-        res.status(200).json({
-            success: true,
-            data: electives,
-            count: electives.length
-        });
+        const page = req.query.page ? parseInt(req.query.page as string) : null;
+        const limit = req.query.page ? parseInt(req.query.limit as string) : null;
+        if (page && limit) {
+            const filters = {
+                location: req.query.category as string,
+                level: req.query.level as string,
+                // studycredit: IntParse(req.query.studycredit as string)
+            };
+
+            const electives = await ElectiveService.paginate(page, limit, filters);
+            res.status(200).json({
+                success: true,
+                data: electives,
+            });
+        } else {
+            const electives = await ElectiveService.getAllElectives();
+            res.status(200).json({
+                success: true,
+                data: electives,
+                count: electives.length
+            });
+        }
+
     })
 
-    public async getElectiveById(req: Request, res: Response): Promise<void> {
+    public getElectiveById = asyncHandler(async (req: Request, res: Response) => {
         const { id } = req.params;
         const elective = await ElectiveService.getElectiveById(id);
 
@@ -62,7 +80,7 @@ class ElectiveController {
             success: true,
             data: elective
         });
-    }
+    })
 }
 
 export default new ElectiveController();

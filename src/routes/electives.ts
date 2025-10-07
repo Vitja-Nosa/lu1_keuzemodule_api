@@ -6,6 +6,6 @@ import { IAuthRequest } from "../interfaces/IAuthRequest"
 const router = Router();
 
 router.get('/', authMiddleware, ElectiveController.getAllElectives);
-router.get('/:id', ElectiveController.getElectiveById);
+router.get('/:id', authMiddleware, ElectiveController.getElectiveById);
 
 export default router;
