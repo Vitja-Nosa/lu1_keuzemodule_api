@@ -1,4 +1,5 @@
 export default interface IElective {
+    _id: string;
     name: string;
     shortdescription: string;
     description: string;

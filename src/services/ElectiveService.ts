@@ -1,6 +1,6 @@
 import Elective from '../models/elective';
 import IElective from '../interfaces/IElective';
-import { ElectiveFilter } from '../interfaces/IElectiveFilter';
+import ElectiveFilter from '../interfaces/IElectiveFilter';
 
 export class ElectiveService {
     static async getAllElectives(): Promise<IElective[]> {

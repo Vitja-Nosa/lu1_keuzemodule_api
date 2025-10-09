@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { ElectiveService } from '../services/ElectiveService';
 import { asyncHandler } from "../utils/asyncHandler";
-import { ElectiveFilter } from "../interfaces/IElectiveFilter"
+import ElectiveFilter from "../interfaces/IElectiveFilter"
 
 const { body, validationResult } = require('express-validator');
 

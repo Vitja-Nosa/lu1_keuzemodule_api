@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import electiveRoutes from './routes/electives';
+import studentRoutes from './routes/students';
 import { connectDB } from './database/database';
 import { errorHandler } from "./middleware/errorHandler";
 import { authMiddleware } from "./middleware/auth";
@@ -12,6 +13,7 @@ connectDB();
 
 app.use(express.json());
 app.use('/electives', electiveRoutes);
+app.use('/students', studentRoutes);
 
 app.use(errorHandler);
 

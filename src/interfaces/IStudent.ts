@@ -1,4 +1,4 @@
-import { IEnrolledElective } from '../interfaces/IEnrolledElective';
+import IEnrolledElective from '../interfaces/IEnrolledElective';
 
 export default interface IStudent {
     name: string;

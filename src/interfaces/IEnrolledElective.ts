@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-export interface IEnrolledElective {
-    elective: mongoose.Schema.Types.ObjectId;
-    priority: 1 | 2 | 3;
+export default interface IEnrolledElective {
+    elective_id: mongoose.Schema.Types.ObjectId;
+    priority: number;
 }

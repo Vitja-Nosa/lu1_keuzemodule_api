@@ -24,7 +24,7 @@ const StudentSchema: Schema = new Schema({
     },
     enrolled_electives: {
         type: [{
-            id: {
+            elective_id: {
                 type: String,
                 required: true,
             },
@@ -35,11 +35,16 @@ const StudentSchema: Schema = new Schema({
             }
         }],
         default: [],
+        validate: {
+            validator: function (arr: any[]) {
+                return arr.length <= 3;
+            },
+            message: 'A student cannot be enrolled in more than 3 electives.'
+        }
     }
-},
-    {
-        timestamps: true
-    });
+}, {
+    timestamps: true
+});
 
 const Student = mongoose.model<IStudent>('Student', StudentSchema);
 
