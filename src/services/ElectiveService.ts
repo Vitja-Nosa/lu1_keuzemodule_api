@@ -1,10 +1,9 @@
 import Elective from '../models/elective';
 import IElective from '../interfaces/IElective';
-import ElectiveFilter from '../interfaces/ElectiveFilter';
+import { ElectiveFilter } from '../interfaces/IElectiveFilter';
 
 export class ElectiveService {
     static async getAllElectives(): Promise<IElective[]> {
-        const electives = await Elective.find({});
         return await Elective.find();
     }
 
@@ -23,9 +22,4 @@ export class ElectiveService {
     static async getElectiveById(id: string): Promise<IElective | null> {
         return await Elective.findById(id);
     }
-
-    static async updateElective(id: string, updateData: Partial<IElective>): Promise<IElective | null> {
-        return await Elective.findByIdAndUpdate(id, updateData, { new: true });
-    }
-
 }

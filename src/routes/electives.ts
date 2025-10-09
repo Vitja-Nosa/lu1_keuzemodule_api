@@ -1,7 +1,6 @@
 import { Router, Request, Response } from 'express';
 import ElectiveController from '../controllers/ElectiveController'
 import { authMiddleware } from "../middleware/auth";
-import { IAuthRequest } from "../interfaces/IAuthRequest"
 
 const router = Router();
 
