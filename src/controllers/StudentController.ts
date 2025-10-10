@@ -52,7 +52,6 @@ class StudentController {
             return;
         }
 
-        console.log(student)
         const isAlreadyEnrolled = student.enrolled_electives.some(
             enrolled => enrolled.elective_id === elective_id
         );
@@ -60,7 +59,15 @@ class StudentController {
         if (isAlreadyEnrolled) {
             res.status(400).json({
                 success: false,
-                message: "Student is already enrolled in this elective",
+                message: "You are already enrolled in this elective",
+            });
+            return;
+        }
+
+        if (student.enrolled_electives.length >= 3) {
+            res.status(400).json({
+                success: false,
+                message: "You are already enrolled in 3 electives",
             });
             return;
         }
@@ -70,11 +77,13 @@ class StudentController {
             priority: student.enrolled_electives.length + 1
         }
 
+        student.enrolled_electives.push(enrolledElective);
+
         const updatedStudent = await StudentService.enrollStudent(studentId, enrolledElective);
 
         res.status(200).json({
             success: true,
-            message: "Student successfully enrolled in elective",
+            message: "You successfully enrolled in the elective",
             data: updatedStudent
         });
     })

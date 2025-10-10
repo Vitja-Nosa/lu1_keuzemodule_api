@@ -11,12 +11,8 @@ export class StudentService {
     static async enrollStudent(studentId: string, enrolledElective: IEnrolledElective): Promise<IStudent | null> {
         const updatedStudent = await Student.findByIdAndUpdate(
             studentId,
-            {
-                $push: {
-                    enrolled_electives: enrolledElective
-                }
-            },
-            { new: true }
+            { $push: { enrolled_electives: enrolledElective } },
+            { new: true, runValidators: true }
         );
 
         return updatedStudent;
