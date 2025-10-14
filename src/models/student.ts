@@ -35,6 +35,7 @@ const StudentSchema: Schema = new Schema({
             }
         }],
         default: [],
+        validate: { validator: function (arr: any[]) { return arr.length <= 3; }, message: 'A student cannot be enrolled in more than 3 electives.' }
     }
 }, {
     timestamps: true

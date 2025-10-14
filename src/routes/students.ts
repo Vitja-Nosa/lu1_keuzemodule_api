@@ -4,6 +4,11 @@ import { authMiddleware } from "../middleware/auth";
 
 const router = Router();
 
-router.post('/enroll', authMiddleware, StudentController.enrollStudent);
+router.post('/enroll',
+    authMiddleware,
+    StudentController.enrollStudentValidationRules,
+    StudentController.validateRequest,
+    StudentController.enrollStudent
+);
 
 export default router;

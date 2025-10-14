@@ -12,9 +12,6 @@ class StudentController {
         body('elective_id')
             .notEmpty()
             .withMessage('Elective ID is required'),
-        body('priority')
-            .isInt({ min: 1, max: 3 })
-            .withMessage('Priority must be 1, 2, or 3')
     ];
 
     public validateRequest = (req: Request, res: Response, next: NextFunction): void => {
@@ -34,15 +31,6 @@ class StudentController {
         const studentId = (req as any).student.id;
         const { elective_id } = req.body
 
-        const student = await StudentService.getStudentById(studentId);
-        if (!student) {
-            res.status(404).json({
-                success: false,
-                message: "Student not found",
-            });
-            return;
-        }
-
         const elective = await ElectiveService.getElectiveById(elective_id);
         if (!elective) {
             res.status(404).json({
@@ -52,34 +40,7 @@ class StudentController {
             return;
         }
 
-        const isAlreadyEnrolled = student.enrolled_electives.some(
-            enrolled => enrolled.elective_id === elective_id
-        );
-
-        if (isAlreadyEnrolled) {
-            res.status(400).json({
-                success: false,
-                message: "You are already enrolled in this elective",
-            });
-            return;
-        }
-
-        if (student.enrolled_electives.length >= 3) {
-            res.status(400).json({
-                success: false,
-                message: "You are already enrolled in 3 electives",
-            });
-            return;
-        }
-
-        const enrolledElective: IEnrolledElective = {
-            elective_id: elective_id,
-            priority: student.enrolled_electives.length + 1
-        }
-
-        student.enrolled_electives.push(enrolledElective);
-
-        const updatedStudent = await StudentService.enrollStudent(studentId, enrolledElective);
+        const updatedStudent = await StudentService.enrollStudent(studentId, elective);
 
         res.status(200).json({
             success: true,

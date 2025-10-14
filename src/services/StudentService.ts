@@ -1,6 +1,7 @@
 import Student from '../models/student';
 import IStudent from '../interfaces/IStudent';
 import IEnrolledElective from '../interfaces/IEnrolledElective';
+import IElective from '../interfaces/IElective';
 
 export class StudentService {
     static async getStudentById(id: string): Promise<IStudent | null> {
@@ -8,14 +9,27 @@ export class StudentService {
         return student
     }
 
-    static async enrollStudent(studentId: string, enrolledElective: IEnrolledElective): Promise<IStudent | null> {
-        const updatedStudent = await Student.findByIdAndUpdate(
-            studentId,
-            { $push: { enrolled_electives: enrolledElective } },
-            { new: true, runValidators: true }
+    static async enrollStudent(studentId: string, elective: IElective): Promise<void> {
+        const student = await Student.findById(studentId);
+
+        if (!student) {
+            throw new Error("Student was not found");
+        }
+
+        const isAlreadyEnrolled = student.enrolled_electives.some(
+            enrolled => enrolled.elective_id == elective._id
         );
 
-        return updatedStudent;
+        if (isAlreadyEnrolled) {
+            throw new Error("You are already enrolled in this elective")
+        }
+
+        if (student.enrolled_electives.length >= 3) {
+            throw new Error("A student cannot be enrolled in more than 3 electives.")
+        }
+
+        student.enrolled_electives.push({ elective_id: elective._id, priority: student.enrolled_electives.length + 1 })
+        student.save();
     }
 
     static async changeEleticvePriority() {
