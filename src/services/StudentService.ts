@@ -1,4 +1,5 @@
 import Student from '../models/student';
+import Elective from '../models/elective';
 import IStudent from '../interfaces/IStudent';
 import IEnrolledElective from '../interfaces/IEnrolledElective';
 import IElective from '../interfaces/IElective';
@@ -32,8 +33,21 @@ export class StudentService {
         student.save();
     }
 
-    static async changeEleticvePriority() {
+    static async changePriorities(studentId: string, newPriorities: IEnrolledElective[]) {
+        const student = await Student.findById(studentId);
 
+        if (!student) {
+            throw new Error("Student was not found");
+        }
+
+        newPriorities.forEach((elective) => {
+            // const elective = await Elective.findById(elective)
+            console.log(elective.elective_id);
+            student.enrolled_electives.find(
+                e => e.elective_id == elective.elective_id
+            )
+
+        })
     }
 
 }

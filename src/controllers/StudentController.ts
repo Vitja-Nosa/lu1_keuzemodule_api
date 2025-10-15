@@ -48,6 +48,13 @@ class StudentController {
             data: updatedStudent
         });
     })
+
+    public changePriorities = asyncHandler(async (req: Request, res: Response) => {
+        const studentId = (req as any).student.id;
+        const { newPriorities } = req.body
+
+        const updatedStudent = await StudentService.changePriorities(studentId, newPriorities);
+    })
 }
 
 export default new StudentController();

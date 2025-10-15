@@ -11,4 +11,9 @@ router.post('/enroll',
     StudentController.enrollStudent
 );
 
+router.post('/',
+    authMiddleware,
+    StudentController.changePriorities
+)
+
 export default router;
