@@ -11,7 +11,7 @@ router.post('/enroll',
     StudentController.enrollStudent
 );
 
-router.post('/',
+router.post('/changePriorities',
     authMiddleware,
     StudentController.changePriorities
 )

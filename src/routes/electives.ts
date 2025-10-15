@@ -4,7 +4,7 @@ import { authMiddleware } from "../middleware/auth";
 
 const router = Router();
 
-router.get('/', authMiddleware, ElectiveController.getAllElectives);
-router.get('/:id', authMiddleware, ElectiveController.getElectiveById);
+router.get('/', ElectiveController.getAllElectives);
+router.get('/:id', ElectiveController.getElectiveById);
 
 export default router;

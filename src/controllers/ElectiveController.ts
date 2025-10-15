@@ -1,7 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
 import { ElectiveService } from '../services/ElectiveService';
 import { asyncHandler } from "../utils/asyncHandler";
+import { StudentService } from "../services/StudentService";
 import ElectiveFilter from "../interfaces/IElectiveFilter"
+import { AuthService } from "../services/AuthService";
 
 const { body, validationResult } = require('express-validator');
 
@@ -42,7 +44,6 @@ class ElectiveController {
             filters.studycredit = parseInt(req.query.studycredit as string);
         }
 
-        console.log(filters);
         return filters;
     }
 
@@ -58,10 +59,22 @@ class ElectiveController {
             return;
         }
 
-        res.status(200).json({
-            success: true,
-            data: elective
-        });
+        const token = (req.headers.authorization as string)?.split(" ")[1];
+        const studentId = await AuthService.isLoggedIn(token);
+        if (studentId) {
+            const isEnrolled = await StudentService.IsStudentEnrolled(studentId, id);
+            res.status(200).json({
+                success: true,
+                data: elective,
+                enrolled: isEnrolled
+            });
+        } else {
+            res.status(200).json({
+                success: true,
+                data: elective,
+            });
+        }
+
     })
 }
 

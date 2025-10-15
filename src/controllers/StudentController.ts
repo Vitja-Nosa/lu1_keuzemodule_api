@@ -53,7 +53,26 @@ class StudentController {
         const studentId = (req as any).student.id;
         const { newPriorities } = req.body
 
+        if (
+            !Array.isArray(newPriorities) ||
+            !newPriorities.every(
+                (e) =>
+                    e &&
+                    typeof e.elective_id === "string" &&
+                    typeof e.priority === "number"
+            )
+        ) {
+            return res.status(400).json({ message: "Invalid body format" });
+        }
+
         const updatedStudent = await StudentService.changePriorities(studentId, newPriorities);
+
+        res.status(200).json({
+            success: true,
+            message: "You successfully changed your choice order",
+            data: updatedStudent
+        });
+
     })
 }
 
