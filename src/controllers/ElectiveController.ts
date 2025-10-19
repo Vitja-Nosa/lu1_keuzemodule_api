@@ -33,7 +33,7 @@ class ElectiveController {
         const filters: ElectiveFilter = {};
 
         if (req.query.location && typeof req.query.location === 'string' && req.query.location.trim()) {
-            filters.location = req.query.location.trim();
+            filters.location = decodeURIComponent(req.query.location.trim());
         }
 
         if (req.query.level && typeof req.query.level === 'string' && req.query.level.trim()) {
@@ -74,7 +74,6 @@ class ElectiveController {
                 data: elective,
             });
         }
-
     })
 }
 

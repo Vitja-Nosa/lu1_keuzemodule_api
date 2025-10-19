@@ -16,4 +16,9 @@ router.post('/changePriorities',
     StudentController.changePriorities
 )
 
+router.get("/myElectives",
+    authMiddleware,
+    StudentController.getMyElectives
+)
+
 export default router;

@@ -74,6 +74,31 @@ class StudentController {
         });
 
     })
+
+    public getMyElectives = asyncHandler(async (req: Request, res: Response) => {
+        const studentId = (req as any).student.id
+
+        const student = await StudentService.getStudentById(studentId);
+
+        if (student) {
+
+            const myElectivesIds = student.enrolled_electives.map(e => e.elective_id.toString());
+            const myElectives = await ElectiveService.getAllElectives(myElectivesIds)
+
+
+            const merged = myElectives.map(elective => {
+                const match = student.enrolled_electives.find(
+                    en => en.elective_id.toString() === elective._id.toString()
+                );
+                return match ? { ...elective ?? elective, priority: match.priority } : elective;
+            });
+
+            res.status(200).json({
+                success: true,
+                data: merged
+            });
+        }
+    })
 }
 
 export default new StudentController();

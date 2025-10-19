@@ -12,7 +12,6 @@ export class AuthService {
 
         return jwt.sign({
             id: student._id
-
         }, process.env.JWT_SECRET!, { expiresIn: "1h" });
     }
 
